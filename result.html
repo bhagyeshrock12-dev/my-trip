@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Trip Result</title>
+</head>
+
+<body style="background:lightblue; text-align:center;">
+
+    <div id="result">
+        Loading...
+    </div>
+
+    <script>
+
+        let city = localStorage.getItem("city");
+        let days = localStorage.getItem("days");
+
+        fetch("http://127.0.0.1:8000/trip/" + city + "/" + days)
+
+        .then(response => response.json())
+
+        .then(data => {
+
+            document.getElementById("result").innerHTML = `
+
+                <div style="
+                    background:white;
+                    width:500px;
+                    margin:auto;
+                    margin-top:50px;
+                    padding:20px;
+                    border-radius:10px;
+                ">
+
+                    <h1>✈ MyTrip Result</h1>
+
+                    <h2 style="color:red;">
+                        Temperature : ${data.temperature}
+                    </h2>
+
+                    <h2 style="color:green;">
+                        Humidity : ${data.humidity}
+                    </h2>
+
+                    <h2 style="color:orange;">
+                        Season : ${data.best_season}
+                    </h2>
+
+                    <h2 style="color:purple;">
+                        Budget : ${data.estimated_budget}
+                    </h2>
+
+                </div>
+
+            `;
+        })
+
+        .catch(error => {
+
+            document.getElementById("result").innerHTML =
+                "<h1 style='color:red'>Connection Error</h1>";
+
+            console.log(error);
+        });
+
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MyTrip Planner</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background: linear-gradient(to right, #2193b0, #6dd5ed);
+            text-align: center;
+            padding-top: 70px;
+        }
+
+        .box{
+            width: 450px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1{
+            color: blue;
+        }
+
+        input{
+            width: 80%;
+            padding: 12px;
+            margin: 10px;
+            border-radius: 8px;
+            border: 2px solid blue;
+        }
+
+        button{
+            background: blue;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="box">
+
+        <h1>✈ MyTrip Planner</h1>
+
+        <input type="text" id="source" placeholder="Enter Source">
+
+        <br>
+
+        <input type="text" id="destination" placeholder="Enter Destination">
+
+        <br>
+
+        <input type="number" id="days" placeholder="Enter Number of Days">
+
+        <br><br>
+
+        <button onclick="goNext()">
+            Get Trip Details
+        </button>
+
+    </div>
+
+
+    <script>
+
+        function goNext(){
+
+            let source = document.getElementById("source").value;
+            let destination = document.getElementById("destination").value;
+            let days = document.getElementById("days").value;
+
+            if(source == "" || destination == "" || days == ""){
+                alert("Please fill all details");
+                return;
+            }
+
+            window.location.href =
+                "http://127.0.0.1:8000/trip/" + destination + "/" + days;
+        }
+
+    </script>
+
+</body>
+</html>
